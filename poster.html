@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<!-- Design reference for the 4 December 2026 front page. main.ts draws the
+     same layout procedurally (raster canvas + 5x7 bitmap font) and writes
+     entry.png; this file is the human-readable version of that poster. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>4 December 2026 — World News in One Image</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1024px; height: 1024px; }
+  body { background: #f5efe1; color: #1a1a1a;
+    font-family: "DejaVu Sans", "Liberation Sans", Arial, sans-serif; overflow: hidden; }
+  .sheet { width: 1024px; height: 1024px; padding: 12px 30px 9px;
+    display: flex; flex-direction: column; }
+
+  /* Masthead */
+  .mast { display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 15px; font-weight: bold; letter-spacing: 3px; color: #8c1d18;
+    text-transform: uppercase; border-bottom: 3px solid #1a1a1a; padding-bottom: 5px; }
+  h1 { font-family: "DejaVu Serif", Georgia, serif; font-size: 45px; line-height: 1;
+    letter-spacing: -1px; text-align: center; margin: 5px 0 4px; white-space: nowrap; }
+  .dateline { text-align: center; margin-bottom: 9px; }
+  .dateline span { background: #1c3557; color: #f5efe1; font-size: 17px; font-weight: bold;
+    letter-spacing: 5px; text-transform: uppercase; padding: 3px 16px; }
+
+  /* Hero */
+  .hero { display: flex; gap: 15px; background: #1c3557; color: #f5efe1;
+    padding: 10px 16px 9px; margin-bottom: 9px; }
+  .hero .main { flex: 1; min-width: 0; }
+  .hero .kicker { color: #ffcf5c; font-size: 14px; font-weight: bold; letter-spacing: 3px; }
+  .hero h2 { font-family: "DejaVu Serif", Georgia, serif; font-size: 26px;
+    line-height: 1.08; margin: 3px 0 5px; }
+  .hero p { font-size: 16px; line-height: 1.24; color: #d9e2ee; }
+  .hero .art { width: 302px; flex: none; background: #f5efe1; color: #1a1a1a;
+    padding: 8px 12px 6px; align-self: center; text-align: center; }
+  .hero .art .badge { display: inline-block; background: #8c1d18; color: #f5efe1;
+    font-size: 13px; font-weight: bold; letter-spacing: 2px; padding: 2px 10px; }
+
+  /* Card grid */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 13px; flex: 1; }
+  .card { background: #fffdf2; border: 2px solid #1a1a1a; border-top: 7px solid #8c1d18;
+    padding: 6px 11px 5px; display: flex; gap: 10px; align-items: flex-start; overflow: hidden; }
+  .card.navy { border-top-color: #1c3557; }
+  .card.gold { border-top-color: #9a7400; }
+  .card.green { border-top-color: #1e6b3a; }
+  .card .glyph { width: 52px; height: 52px; flex: none; margin-top: 2px; }
+  .card .copy { flex: 1; min-width: 0; }
+  .card .tag { font-size: 13px; font-weight: bold; letter-spacing: 2px;
+    color: #8c1d18; text-transform: uppercase; }
+  .card.navy .tag { color: #1c3557; }
+  .card.gold .tag { color: #75600a; }
+  .card.green .tag { color: #1e6b3a; }
+  .card h3 { font-family: "DejaVu Serif", Georgia, serif; font-size: 19px;
+    line-height: 1.07; margin: 2px 0 3px; }
+  .card p { font-size: 14px; line-height: 1.2; color: #333333; }
+
+  /* Ticker */
+  .ticker { margin-top: 7px; border: 2px solid #1a1a1a; background: #fffdf2;
+    padding: 5px 11px; font-size: 14px; line-height: 1.28; color: #222222; }
+  .ticker b { color: #8c1d18; letter-spacing: 1px; }
+
+  /* Footer */
+  .foot { margin-top: 6px; border-top: 3px solid #1a1a1a; padding-top: 4px;
+    display: flex; justify-content: space-between; font-size: 13.5px; color: #555555; }
+  .foot b { color: #1a1a1a; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="mast"><span>The World in One Day</span><span>One image &bull; 16 stories</span></div>
+  <h1>4 DECEMBER 2026</h1>
+  <div class="dateline"><span>Friday &bull; World News</span></div>
+
+  <div class="hero">
+    <div class="main">
+      <div class="kicker">SAROV, RUSSIA &mdash; TOP STORY</div>
+      <h2>Blast kills 5 at Russia&rsquo;s secret nuclear arms lab</h2>
+      <p>A powder charge self-detonates at the Sarov weapons centre. Officials
+      say no radiation leaked and there is no threat to the public.</p>
+    </div>
+    <div class="art">
+      <span class="badge">5 DEAD</span>
+      <svg viewBox="0 0 280 110" width="278" height="108">
+        <rect width="280" height="110" fill="#f5efe1"/>
+        <rect x="10" y="78" width="260" height="32" fill="#1a1a1a"/>
+        <rect x="18" y="58" width="34" height="20" fill="#555555"/>
+        <rect x="62" y="44" width="26" height="34" fill="#555555"/>
+        <rect x="230" y="62" width="40" height="16" fill="#555555"/>
+        <g stroke="#9a7400" stroke-width="2">
+          <line x1="140" y1="44" x2="140" y2="8"/><line x1="140" y1="44" x2="172" y2="12"/>
+          <line x1="140" y1="44" x2="176" y2="44"/><line x1="140" y1="44" x2="172" y2="76"/>
+          <line x1="140" y1="44" x2="108" y2="12"/><line x1="140" y1="44" x2="104" y2="44"/>
+          <line x1="140" y1="44" x2="108" y2="76"/>
+        </g>
+        <circle cx="140" cy="44" r="26" fill="#e67e22"/>
+        <circle cx="140" cy="44" r="14" fill="#ffcf5c"/>
+        <circle cx="140" cy="44" r="6" fill="#f5efe1"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card navy">
+      <svg class="glyph" viewBox="0 0 52 52"><rect width="52" height="52" fill="#1c3557"/><rect x="10" y="30" width="8" height="14" fill="#f5efe1"/><rect x="22" y="22" width="8" height="22" fill="#f5efe1"/><rect x="34" y="14" width="8" height="30" fill="#ffcf5c"/><path d="M8 34 L44 12" stroke="#ffcf5c" stroke-width="2"/></svg>
+      <div class="copy"><div class="tag">Washington</div>
+        <h3>US jobs shrink; jobless rate falls to 4.0%</h3>
+        <p>Payrolls fell 6,000 in November. The rate is its lowest since January 2025.</p></div>
+    </div>
+    <div class="card gold">
+      <svg class="glyph" viewBox="0 0 52 52"><rect width="52" height="52" fill="#9a7400"/><circle cx="26" cy="26" r="18" fill="#f5efe1"/><text x="26" y="35" font-size="24" font-weight="bold" text-anchor="middle" fill="#1c3557">B</text></svg>
+      <div class="copy"><div class="tag">Markets</div>
+        <h3>Bitcoin crashes below $48,000</h3>
+        <p>Lowest since February 2024, 60% below its peak. Market value falls under $1 trillion.</p></div>
+    </div>
+    <div class="card navy">
+      <svg class="glyph" viewBox="0 0 52 52"><rect width="52" height="52" fill="#1c3557"/><circle cx="26" cy="26" r="16" fill="none" stroke="#ffcf5c" stroke-width="2" stroke-dasharray="3 4"/><circle cx="26" cy="26" r="5" fill="#ffcf5c"/></svg>
+      <div class="copy"><div class="tag">Brussels</div>
+        <h3>EU sends Kyiv 1.79bn euros for drones, air defence</h3>
+        <p>Ninth defence payment under the 90bn euro loan. SAMP/T and Piorun systems included.</p></div>
+    </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 52 52"><rect width="52" height="52" fill="#8c1d18"/><rect x="8" y="28" width="10" height="16" fill="#f5efe1"/><rect x="21" y="20" width="10" height="24" fill="#f5efe1"/><rect x="34" y="32" width="10" height="12" fill="#f5efe1"/><circle cx="26" cy="14" r="8" fill="#e67e22"/><circle cx="26" cy="14" r="4" fill="#ffcf5c"/></svg>
+      <div class="copy"><div class="tag">Kyiv</div>
+        <h3>Russia pounds Kyiv for a third day</h3>
+        <p>At least 10 killed in the capital. Strikes hit power substations, cutting electricity.</p></div>
+    </div>
+    <div class="card green">
+      <svg class="glyph" viewBox="0 0 52 52"><rect width="52" height="52" fill="#1e6b3a"/><path d="M8 40 L26 14 L44 40 Z" fill="#f5efe1"/><rect x="6" y="42" width="40" height="3" fill="#ffcf5c"/></svg>
+      <div class="copy"><div class="tag">Gaza</div>
+        <h3>Gaza camps declared disaster zones</h3>
+        <p>Winter storms flood thousands of tents. Suspected meningitis cases quadruple, the UN says.</p></div>
+    </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 52 52"><rect width="52" height="52" fill="#8c1d18"/><circle cx="26" cy="16" r="10" fill="#f5efe1"/><rect x="12" y="26" width="5" height="16" fill="#f5efe1"/><rect x="24" y="26" width="5" height="16" fill="#f5efe1"/><rect x="36" y="26" width="5" height="16" fill="#f5efe1"/><rect x="10" y="43" width="32" height="3" fill="#f5efe1"/></svg>
+      <div class="copy"><div class="tag">Israel</div>
+        <h3>Netanyahu accepts Oct. 7 state inquiry</h3>
+        <p>A first for the prime minister. PM-elect Eisenkot races to form a government by Sunday.</p></div>
+    </div>
+    <div class="card gold">
+      <svg class="glyph" viewBox="0 0 52 52"><rect width="52" height="52" fill="#9a7400"/><rect x="12" y="14" width="8" height="10" fill="#f5efe1"/><rect x="22" y="14" width="8" height="10" fill="#ffcf5c"/><rect x="32" y="14" width="8" height="10" fill="#f5efe1"/><path d="M8 28 L44 28 L38 42 L14 42 Z" fill="#1c3557"/><rect x="10" y="28" width="32" height="3" fill="#1c3557"/></svg>
+      <div class="copy"><div class="tag">Paris</div>
+        <h3>40 nations tighten net on Russia&rsquo;s shadow fleet</h3>
+        <p>Allies step up inspections, sanctions and interdictions of tankers moving Russian oil.</p></div>
+    </div>
+    <div class="card green">
+      <svg class="glyph" viewBox="0 0 52 52"><rect width="52" height="52" fill="#1e6b3a"/><circle cx="26" cy="26" r="17" fill="#f5efe1"/><path d="M12 18 L40 34 M12 34 L40 18" stroke="#1e6b3a" stroke-width="2"/><circle cx="42" cy="10" r="6" fill="#ffcf5c"/></svg>
+      <div class="copy"><div class="tag">Climate</div>
+        <h3>Shipping carbon price delayed to 2027</h3>
+        <p>IMO talks end with no deal on a carbon price. EU summer weather damage hit 112bn euros.</p></div>
+    </div>
+  </div>
+
+  <div class="ticker"><b>ALSO TODAY &mdash;</b> Syria: IDF kills 6 gunmen near Golan
+  &bull; Lebanon: Hezbollah &lsquo;Friday of Anger&rsquo; blocks airport road
+  &bull; Hormuz: Iran says 3 tankers hit mines
+  &bull; WEF: Lagarde chosen as next chair
+  &bull; Iran: US blockade cost $33bn
+  &bull; Tiger Woods returns after 865 days
+  &bull; California storm kills 3.</div>
+  <div class="foot"><span><b>Sources:</b> Reuters, AP, BLS, EU Commission, UN, Guardian</span><span>Friday 4 December 2026</span></div>
+</div>
+</body>
+</html>
